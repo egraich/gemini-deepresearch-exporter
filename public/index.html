@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepResearch Extractor — Gemini Deep Research to A4 PDF, LLM Markdown &amp; ZIP</title>
+  <meta name="description" content="Lossless exporter for Google Gemini Deep Research shared reports into print-ready A4 PDF, LLM-optimized Markdown, and Multimodal ZIP Bundles with unfolded interactive diagrams, LaTeX math, full code blocks, and numbered citations.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{BASE_URL}}/">
+  <link rel="alternate" hreflang="x-default" href="{{BASE_URL}}/">
+  <link rel="alternate" hreflang="en" href="{{BASE_URL}}/?lang=en">
+  <link rel="alternate" hreflang="ru" href="{{BASE_URL}}/?lang=ru">
+  <link rel="alternate" type="text/markdown" title="LLMs.txt" href="/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeepResearch Extractor">
+  <meta property="og:title" content="DeepResearch Extractor — Gemini Deep Research to A4 PDF &amp; LLM Markdown">
+  <meta property="og:description" content="Fast, lossless export of Gemini Deep Research reports to A4 PDF, LLM-ready Markdown, and Multimodal ZIP Bundles with unfolded interactive charts, LaTeX, and citations.">
+  <meta property="og:url" content="{{BASE_URL}}/">
+  <meta property="og:image" content="{{BASE_URL}}/android-chrome-512x512.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DeepResearch Extractor — LLM &amp; PDF Engine">
+  <meta name="twitter:description" content="Lossless export of Google Gemini Deep Research reports into A4 PDF, LLM Markdown, and Multimodal ZIP Bundles.">
+  <meta name="twitter:image" content="{{BASE_URL}}/android-chrome-512x512.png">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DeepResearch Extractor",
+    "url": "{{BASE_URL}}/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": ["en", "ru"],
+    "description": "Fast, lossless exporter for Google Gemini Deep Research shared reports into print-ready A4 PDF, LLM-optimized Markdown, and Multimodal ZIP Bundles with unfolded interactive diagrams, LaTeX math, full code blocks, and numbered citations.",
+    "featureList": [
+      "Lossless A4 PDF export with KaTeX math and syntax-highlighted code",
+      "LLM-optimized Markdown with YAML frontmatter and resolved citations",
+      "Automatic unfolding of interactive HTML diagrams, tabs, and simulator presets",
+      "Multimodal ZIP Bundle with 2x Retina PNG assets and standalone HTML widgets"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --card-bg: #18191c;
+      --surface: #111215;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.12), transparent 55%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 18px 28px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-domains {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input[type="url"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    input[type="url"]::placeholder {
+      color: var(--text-dim);
+    }
+
+    .format-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .format-opt {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .format-opt:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .format-opt.active {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+
+    .format-opt-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .format-opt-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .status-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+
+    .status-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Result Export Drawer */
+    .result-panel {
+      display: none;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.07), rgba(17, 18, 21, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 14px;
+      padding: 18px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .result-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-chip {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      color: #f3f4f6;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .dl-btn:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .dl-btn.primary {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .dl-btn.primary:hover {
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .dl-size {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .engine-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 9px 12px;
+      background: var(--surface);
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex-shrink: 0;
+    }
+
+    .indicator.online {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .feature-item {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .feature-item span {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    footer a:hover {
+      color: var(--text-muted);
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+
+    @media (max-width: 560px) {
+      .lang-switch {
+        top: 10px;
+        right: 12px;
+      }
+      body {
+        padding-top: 52px;
+      }
+      .format-row, .downloads-grid, .features-list {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="lang-switch" aria-label="Language selector">
+    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </nav>
+
+  <main class="container">
+    <header>
+      <div class="badge" data-i18n="badge">⚡ Direct RPC + Clean Rebuild Engine v2</div>
+      <h1>DeepResearch Extractor</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        Instant export of Gemini Deep Research reports into print-ready A4 PDF, LLM Markdown, and Multimodal ZIP Bundles — with complete untruncated code, LaTeX math, tables, citations, and unfolded interactive diagrams.
+      </p>
+    </header>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="urlInput">
+          <span data-i18n="urlLabel">Shared Gemini report link</span>
+          <span class="hint-domains">share.gemini.google / gemini.google.com/share</span>
+        </label>
+        <input
+          type="url"
+          id="urlInput"
+          placeholder="https://share.gemini.google/AaaAaaAA3AAA"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>
+          <span data-i18n="formatLabel">Auto-download after processing</span>
+          <span class="hint-domains" data-i18n="formatHint">All 3 formats ready at once</span>
+        </label>
+        <div class="format-row" id="formatSelector">
+          <button type="button" class="format-opt active" data-fmt="pdf">
+            <div class="format-opt-title">📄 A4 PDF</div>
+            <div class="format-opt-sub" data-i18n="fmtPdfSub">Vector text + 2x diagrams for Gemini/Claude</div>
+          </button>
+          <button type="button" class="format-opt" data-fmt="markdown">
+            <div class="format-opt-title">🧠 LLM Markdown</div>
+            <div class="format-opt-sub" data-i18n="fmtMdSub">Low tokens, exact LaTeX, code &amp; chart data</div>
+          </button>
+          <button type="button" class="format-opt" data-fmt="bundle">
+            <div class="format-opt-title">📦 Bundle (.zip)</div>
+            <div class="format-opt-sub" data-i18n="fmtZipSub">MD + PDF + all tab PNGs + interactive HTML</div>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnSubmit" class="btn-submit">
+        <span>⚡</span>
+        <span id="btnText">Extract &amp; Download A4 PDF</span>
+      </button>
+
+      <div id="statusPanel" class="status-panel">
+        <div class="status-header">
+          <div class="spinner" id="statusSpinner"></div>
+          <span id="statusTitle" data-i18n="statusPreparing">Preparing extraction...</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="statusDetail" class="status-detail" data-i18n="statusInit">Initializing job...</div>
+      </div>
+
+      <div id="resultPanel" class="result-panel">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="stats-strip" id="statsStrip"></div>
+        <div class="downloads-grid">
+          <a id="dlPdf" class="dl-btn primary" href="#" download>
+            <span data-i18n="dlPdfLabel">📄 Download A4 PDF</span>
+            <span class="dl-size" id="sizePdf"></span>
+          </a>
+          <a id="dlMd" class="dl-btn" href="#" download>
+            <span>🧠 LLM Markdown (.md)</span>
+            <span class="dl-size" id="sizeMd"></span>
+          </a>
+          <a id="dlZip" class="dl-btn" href="#" download>
+            <span>📦 Multimodal Bundle (.zip)</span>
+            <span class="dl-size" id="sizeZip"></span>
+          </a>
+          <button type="button" id="btnCopyMd" class="dl-btn">
+            <span id="copyMdLabel" data-i18n="copyMdLabel">📋 Copy Markdown</span>
+            <span class="dl-size" data-i18n="copyMdHint">clipboard</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="engine-status">
+        <div id="engineIndicator" class="indicator"></div>
+        <span id="engineText" data-i18n="engineChecking">Checking extraction engine...</span>
+      </div>
+
+      <div class="features-list">
+        <div class="feature-item"><span>✓</span> <span style="color:inherit;font-weight:400" data-i18n="feat1">Full code blocks with no scroll or clipping</span></div>
+        <div class="feature-item"><span>✓</span> <span style="color:inherit;font-weight:400" data-i18n="feat2">Unfolds all interactive tabs &amp; simulator presets</span></div>
+        <div class="feature-item"><span>✓</span> <span style="color:inherit;font-weight:400" data-i18n="feat3">Crisp KaTeX math, tables &amp; citations</span></div>
+        <div class="feature-item"><span>✓</span> <span style="color:inherit;font-weight:400" data-i18n="feat4">Fast Direct RPC + instant repeat cache</span></div>
+      </div>
+    </div>
+
+    <footer>
+      Gemini DeepResearch Exporter &bull; Lossless Gemini Deep Research &rarr; LLM Engine v2 &bull;
+      <a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a>
+    </footer>
+  </main>
+
+  <script>
+    const urlInput = document.getElementById('urlInput');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnText = document.getElementById('btnText');
+    const statusPanel = document.getElementById('statusPanel');
+    const statusSpinner = document.getElementById('statusSpinner');
+    const statusTitle = document.getElementById('statusTitle');
+    const statusDetail = document.getElementById('statusDetail');
+    const progressFill = document.getElementById('progressFill');
+    const resultPanel = document.getElementById('resultPanel');
+    const resultTitle = document.getElementById('resultTitle');
+    const statsStrip = document.getElementById('statsStrip');
+    const dlPdf = document.getElementById('dlPdf');
+    const dlMd = document.getElementById('dlMd');
+    const dlZip = document.getElementById('dlZip');
+    const sizePdf = document.getElementById('sizePdf');
+    const sizeMd = document.getElementById('sizeMd');
+    const sizeZip = document.getElementById('sizeZip');
+    const btnCopyMd = document.getElementById('btnCopyMd');
+    const copyMdLabel = document.getElementById('copyMdLabel');
+    const engineIndicator = document.getElementById('engineIndicator');
+    const engineText = document.getElementById('engineText');
+
+    let selectedFormat = 'pdf';
+    let currentPreviewMdUrl = null;
+    let activePollTimer = null;
+    let activePollAbort = null;
+    let activePollSeq = 0;
+    const autoDownloadedJobs = new Set();
+    let lastHealthData = null;
+    let lastCompletedJob = null;
+
+    const I18N = {
+      ru: {
+        pageTitle: 'DeepResearch Extractor — Экспорт Gemini Deep Research в A4 PDF и LLM Markdown',
+        badge: '⚡ Direct RPC + Clean Rebuild Engine v2',
+        subtitle: 'Мгновенный экспорт отчётов Gemini Deep Research в идеальный A4 PDF, LLM-Markdown и Multimodal Bundle — с полным кодом без обрезки, LaTeX, таблицами, источниками и развёрнутыми интерактивными схемами.',
+        urlLabel: 'Ссылка на общий отчёт Gemini',
+        formatLabel: 'Автоскачивание после обработки',
+        formatHint: 'Все 3 формата доступны сразу',
+        fmtPdfSub: 'Векторный текст + 2x схемы для Gemini/Claude',
+        fmtMdSub: 'Минимум токенов, точный LaTeX, код и данные схем',
+        fmtZipSub: 'MD + PDF + PNG всех вкладок + интерактивные HTML',
+        btnLabels: {
+          pdf: 'Извлечь и скачать A4 PDF',
+          markdown: 'Извлечь и скачать LLM Markdown',
+          bundle: 'Извлечь и скачать Multimodal Bundle (.zip)'
+        },
+        statusPreparing: 'Подготовка извлечения...',
+        statusInit: 'Инициализация задачи...',
+        dlPdfLabel: '📄 Скачать A4 PDF',
+        copyMdLabel: '📋 Копировать Markdown',
+        copyMdHint: 'в буфер',
+        copying: '⏳ Копирование...',
+        copied: '✓ Скопировано для LLM!',
+        copyError: '⚠ Ошибка буфера',
+        engineChecking: 'Проверка движка извлечения...',
+        engineOnline: (v, warm) => `Движок v${v} активен (Direct RPC + Chrome ${warm ? 'прогрет' : 'готов'})`,
+        engineOffline: 'Сервис временно недоступен. Проверьте подключение.',
+        feat1: 'Полный код без скролла и обрезки',
+        feat2: 'Развёртка всех вкладок и пресетов схем',
+        feat3: 'Идеальный KaTeX, таблицы и ссылки',
+        feat4: 'Быстрый Direct RPC + мгновенный кэш повторов',
+        invalidUrlAlert: 'Поддерживаются только ссылки share.gemini.google/... или gemini.google.com/share/...',
+        startingTitle: 'Запуск извлечения...',
+        startingDetail: 'Отправка ссылки на сервер...',
+        serverError: (st) => `Ошибка сервера (HTTP ${st})`,
+        jobLostTitle: 'Задача потеряна',
+        jobLostDetail: 'Сервер перезапустился или задача истекла.',
+        processing: 'Обработка...',
+        elapsed: (s) => `Прошло ${s} сек...`,
+        doneCached: 'Готово мгновенно (из кэша)!',
+        doneIn: (s) => `Готово за ${s} сек.!`,
+        doneDetail: 'Все 3 LLM-формата собраны и готовы к скачиванию.',
+        errorTitle: 'Ошибка извлечения',
+        errorStart: 'Ошибка при запуске',
+        errorUnknown: 'Непредвиденная ошибка на сервере.',
+        bytes: ['Б', 'КБ', 'МБ'],
+        chips: (st, secs, cached) => [
+          `${(st.chars || 0).toLocaleString('ru-RU')} симв.`,
+          `${st.widgets || 0} схем (${st.unfoldedStates || 0} состояний)`,
+          `${st.codeLines || 0} строк кода`,
+          `${st.tables || 0} табл.`,
+          `${st.citations || 0} источников`,
+          cached ? 'кэш (0 с)' : `${secs} с`
+        ]
+      },
+      en: {
+        pageTitle: 'DeepResearch Extractor — Gemini Deep Research to A4 PDF, LLM Markdown & ZIP',
+        badge: '⚡ Direct RPC + Clean Rebuild Engine v2',
+        subtitle: 'Instant export of Gemini Deep Research reports into print-ready A4 PDF, LLM Markdown, and Multimodal ZIP Bundles — with complete untruncated code, LaTeX math, tables, citations, and unfolded interactive diagrams.',
+        urlLabel: 'Shared Gemini report link',
+        formatLabel: 'Auto-download after processing',
+        formatHint: 'All 3 formats ready at once',
+        fmtPdfSub: 'Vector text + 2x diagrams for Gemini/Claude',
+        fmtMdSub: 'Low tokens, exact LaTeX, code & chart data',
+        fmtZipSub: 'MD + PDF + all tab PNGs + interactive HTML',
+        btnLabels: {
+          pdf: 'Extract & Download A4 PDF',
+          markdown: 'Extract & Download LLM Markdown',
+          bundle: 'Extract & Download Multimodal Bundle (.zip)'
+        },
+        statusPreparing: 'Preparing extraction...',
+        statusInit: 'Initializing job...',
+        dlPdfLabel: '📄 Download A4 PDF',
+        copyMdLabel: '📋 Copy Markdown',
+        copyMdHint: 'clipboard',
+        copying: '⏳ Copying...',
+        copied: '✓ Copied for LLM!',
+        copyError: '⚠ Clipboard error',
+        engineChecking: 'Checking extraction engine...',
+        engineOnline: (v, warm) => `Engine v${v} online (Direct RPC + Chrome ${warm ? 'warm' : 'ready'})`,
+        engineOffline: 'Service temporarily unavailable. Check your connection.',
+        feat1: 'Full code blocks with no scroll or clipping',
+        feat2: 'Unfolds all interactive tabs & simulator presets',
+        feat3: 'Crisp KaTeX math, tables & citations',
+        feat4: 'Fast Direct RPC + instant repeat cache',
+        invalidUrlAlert: 'Only share.gemini.google/... or gemini.google.com/share/... links are supported.',
+        startingTitle: 'Starting extraction...',
+        startingDetail: 'Sending link to server...',
+        serverError: (st) => `Server error (HTTP ${st})`,
+        jobLostTitle: 'Job not found',
+        jobLostDetail: 'Server restarted or job expired.',
+        processing: 'Processing...',
+        elapsed: (s) => `Elapsed ${s}s...`,
+        doneCached: 'Ready instantly (cached)!',
+        doneIn: (s) => `Done in ${s}s!`,
+        doneDetail: 'All 3 LLM formats are built and ready to download.',
+        errorTitle: 'Extraction error',
+        errorStart: 'Failed to start',
+        errorUnknown: 'Unexpected server error.',
+        bytes: ['B', 'KB', 'MB'],
+        chips: (st, secs, cached) => [
+          `${(st.chars || 0).toLocaleString('en-US')} chars`,
+          `${st.widgets || 0} visuals (${st.unfoldedStates || 0} states)`,
+          `${st.codeLines || 0} code lines`,
+          `${st.tables || 0} tables`,
+          `${st.citations || 0} citations`,
+          cached ? 'cached (0s)' : `${secs}s`
+        ]
+      }
+    };
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'ru' || qLang === 'en') return qLang;
+      try {
+        const saved = localStorage.getItem('dr_lang');
+        if (saved === 'ru' || saved === 'en') return saved;
+      } catch {}
+      const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || 'en'];
+      for (const l of navLangs) {
+        const low = String(l || '').toLowerCase();
+        if (low.startsWith('ru')) return 'ru';
+        if (low.startsWith('en')) return 'en';
+      }
+      return 'en';
+    }
+
+    let currentLang = detectInitialLang();
+    const t = () => I18N[currentLang];
+
+    function translateServerMessage(msg) {
+      if (currentLang === 'ru' || !msg) return msg;
+      const m = String(msg);
+      if (m.includes('очереди')) return 'Queued for processing...';
+      if (m.includes('Проверка кэша')) return 'Checking cache & Gemini link...';
+      if (m.includes('Разрешение короткой ссылки')) return 'Resolving Gemini share link...';
+      if (m.includes('Прямая загрузка')) return 'Fetching report structure (Direct RPC)...';
+      if (m.includes('Резервная загрузка')) return 'Fallback fetch via browser engine...';
+      if (m.includes('Развертка')) return 'Unfolding interactive diagrams & tabs...';
+      if (m.includes('Markdown')) return 'Building LLM-optimized Markdown & metadata...';
+      if (m.includes('Компиляция чистого A4 PDF')) return 'Compiling clean A4 PDF (code, tables, KaTeX, visuals)...';
+      if (m.includes('Упаковка Multimodal')) return 'Packing Multimodal LLM Bundle (.zip)...';
+      if (m.includes('из кэша')) return t().doneCached;
+      return m;
+    }
+
+    function renderResultStats(job) {
+      if (!job) return;
+      const st = job.stats || {};
+      const secs = job.elapsedMs ? (job.elapsedMs / 1000).toFixed(1) : '0.0';
+      const chips = t().chips(st, secs, Boolean(job.cached));
+      statsStrip.innerHTML = '';
+      for (const text of chips) {
+        const el = document.createElement('span');
+        el.className = 'stat-chip';
+        el.textContent = text;
+        statsStrip.appendChild(el);
+      }
+      sizePdf.textContent = fmtBytes(job.sizes?.pdf);
+      sizeMd.textContent = fmtBytes(job.sizes?.markdown);
+      sizeZip.textContent = fmtBytes(job.sizes?.bundle);
+    }
+
+    function applyLanguage(lang, { persist = false } = {}) {
+      currentLang = lang === 'ru' ? 'ru' : 'en';
+      document.documentElement.lang = currentLang;
+      document.title = t().pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof t()[key] === 'string') {
+          el.textContent = t()[key];
+        }
+      });
+
+      btnText.textContent = t().btnLabels[selectedFormat];
+
+      if (lastHealthData) {
+        engineText.textContent = t().engineOnline(lastHealthData.version || '2', lastHealthData.warmBrowser);
+      } else if (!engineIndicator.classList.contains('online') && engineText.dataset.offline === '1') {
+        engineText.textContent = t().engineOffline;
+      }
+
+      if (lastCompletedJob) {
+        renderResultStats(lastCompletedJob);
+        const secs = lastCompletedJob.elapsedMs ? (lastCompletedJob.elapsedMs / 1000).toFixed(1) : '0.0';
+        statusTitle.textContent = lastCompletedJob.cached ? t().doneCached : t().doneIn(secs);
+        statusDetail.textContent = t().doneDetail;
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem('dr_lang', currentLang);
+        } catch {}
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', currentLang);
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, { persist: true }));
+    });
+
+    document.querySelectorAll('#formatSelector .format-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#formatSelector .format-opt').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedFormat = btn.dataset.fmt;
+        btnText.textContent = t().btnLabels[selectedFormat];
+      });
+    });
+
+    function fmtBytes(bytes) {
+      if (!bytes && bytes !== 0) return '';
+      const [uB, uKB, uMB] = t().bytes;
+      if (bytes < 1024) return `${bytes} ${uB}`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} ${uKB}`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} ${uMB}`;
+    }
+
+    function triggerDownload(href, filename) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename || '';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => document.body.removeChild(a), 1000);
+    }
+
+    async function checkEngine() {
+      try {
+        const res = await fetch('/health', { signal: AbortSignal.timeout(4000) });
+        if (res.ok) {
+          const data = await res.json();
+          lastHealthData = data;
+          engineIndicator.classList.add('online');
+          engineText.dataset.offline = '0';
+          engineText.textContent = t().engineOnline(data.version || '2', data.warmBrowser);
+          return true;
+        }
+      } catch {
+        lastHealthData = null;
+        engineIndicator.classList.remove('online');
+        engineText.dataset.offline = '1';
+        engineText.textContent = t().engineOffline;
+      }
+      return false;
+    }
+
+    applyLanguage(currentLang, { persist: false });
+    checkEngine();
+    setInterval(checkEngine, 12000);
+
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !btnSubmit.disabled) btnSubmit.click();
+    });
+
+    btnCopyMd.addEventListener('click', async () => {
+      if (!currentPreviewMdUrl) return;
+      try {
+        copyMdLabel.textContent = t().copying;
+        const res = await fetch(currentPreviewMdUrl);
+        const text = await res.text();
+        await navigator.clipboard.writeText(text);
+        copyMdLabel.textContent = t().copied;
+        setTimeout(() => { copyMdLabel.textContent = t().copyMdLabel; }, 2400);
+      } catch {
+        copyMdLabel.textContent = t().copyError;
+        setTimeout(() => { copyMdLabel.textContent = t().copyMdLabel; }, 2400);
+      }
+    });
+
+    btnSubmit.onclick = async () => {
+      const url = urlInput.value.trim();
+      if (!url) {
+        urlInput.focus();
+        return;
+      }
+      if (!url.includes('gemini.google.com/share/') && !url.includes('share.gemini.google/')) {
+        alert(t().invalidUrlAlert);
+        return;
+      }
+
+      function stopActivePoll() {
+        activePollSeq++;
+        if (activePollTimer) {
+          clearTimeout(activePollTimer);
+          activePollTimer = null;
+        }
+        if (activePollAbort) {
+          try { activePollAbort.abort(); } catch {}
+          activePollAbort = null;
+        }
+      }
+
+      stopActivePoll();
+
+      lastCompletedJob = null;
+      btnSubmit.disabled = true;
+      resultPanel.style.display = 'none';
+      statusPanel.style.display = 'flex';
+      statusSpinner.style.display = 'block';
+      progressFill.style.width = '8%';
+      progressFill.style.background = 'linear-gradient(90deg, #3b82f6, #60a5fa)';
+      statusTitle.textContent = t().startingTitle;
+      statusDetail.textContent = t().startingDetail;
+
+      try {
+        const res = await fetch('/api/extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || t().serverError(res.status));
+        }
+
+        const { jobId } = await res.json();
+        const t0 = Date.now();
+        const mySeq = ++activePollSeq;
+
+        async function pollOnce() {
+          if (mySeq !== activePollSeq) return;
+          activePollAbort = new AbortController();
+          try {
+            const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+            const sRes = await fetch(`/api/status/${jobId}`, { signal: activePollAbort.signal });
+            if (mySeq !== activePollSeq) return;
+
+            if (!sRes.ok) {
+              if (sRes.status === 404) {
+                stopActivePoll();
+                statusSpinner.style.display = 'none';
+                progressFill.style.width = '100%';
+                progressFill.style.background = 'var(--danger)';
+                statusTitle.textContent = t().jobLostTitle;
+                statusDetail.textContent = t().jobLostDetail;
+                btnSubmit.disabled = false;
+                return;
+              }
+              activePollTimer = setTimeout(pollOnce, 1000);
+              return;
+            }
+
+            const job = await sRes.json();
+            if (mySeq !== activePollSeq) return;
+
+            progressFill.style.width = `${job.progress || 10}%`;
+            statusTitle.textContent = translateServerMessage(job.message) || t().processing;
+            statusDetail.textContent = t().elapsed(elapsed);
+
+            if (job.status === 'done') {
+              stopActivePoll();
+              lastCompletedJob = job;
+              statusSpinner.style.display = 'none';
+              progressFill.style.width = '100%';
+              progressFill.style.background = 'var(--success)';
+              const secs = job.elapsedMs ? (job.elapsedMs / 1000).toFixed(1) : elapsed;
+              statusTitle.textContent = job.cached ? t().doneCached : t().doneIn(secs);
+              statusDetail.textContent = t().doneDetail;
+
+              // Populate result panel
+              resultTitle.textContent = job.title || job.baseName;
+              renderResultStats(job);
+
+              dlPdf.href = job.downloads.pdf;
+              dlPdf.download = `${job.baseName}.pdf`;
+
+              dlMd.href = job.downloads.markdown;
+              dlMd.download = `${job.baseName}.md`;
+
+              dlZip.href = job.downloads.bundle;
+              dlZip.download = `${job.baseName}.zip`;
+
+              currentPreviewMdUrl = job.previewMarkdownUrl;
+              resultPanel.style.display = 'flex';
+
+              // Auto-download chosen primary format strictly ONCE per jobId
+              if (!autoDownloadedJobs.has(jobId)) {
+                autoDownloadedJobs.add(jobId);
+                const extMap = { pdf: 'pdf', markdown: 'md', bundle: 'zip' };
+                triggerDownload(job.downloads[selectedFormat], `${job.baseName}.${extMap[selectedFormat]}`);
+              }
+
+              btnSubmit.disabled = false;
+              return;
+            } else if (job.status === 'error') {
+              stopActivePoll();
+              statusSpinner.style.display = 'none';
+              progressFill.style.width = '100%';
+              progressFill.style.background = 'var(--danger)';
+              statusTitle.textContent = t().errorTitle;
+              statusDetail.textContent = job.error || t().errorUnknown;
+              btnSubmit.disabled = false;
+              return;
+            }
+          } catch (pollErr) {
+            if (pollErr && pollErr.name === 'AbortError') return;
+            console.warn('Poll notice:', pollErr);
+          }
+
+          if (mySeq === activePollSeq) {
+            activePollTimer = setTimeout(pollOnce, 750);
+          }
+        }
+
+        // Poll immediately (instant for cache hits, then sequential every 750ms)
+        pollOnce();
+      } catch (err) {
+        statusSpinner.style.display = 'none';
+        progressFill.style.width = '100%';
+        progressFill.style.background = 'var(--danger)';
+        statusTitle.textContent = t().errorStart;
+        statusDetail.textContent = err.message;
+        btnSubmit.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

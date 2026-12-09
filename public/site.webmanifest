@@ -1,0 +1,21 @@
+{
+  "name": "DeepResearch Extractor",
+  "short_name": "DeepResearch",
+  "description": "Fast, lossless Gemini Deep Research exporter to A4 PDF, LLM-ready Markdown, and Multimodal ZIP Bundle.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e0f11",
+  "theme_color": "#0e0f11",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

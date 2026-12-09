@@ -1,0 +1,27 @@
+services:
+  gemini-deepresearch-exporter:
+    build: .
+    # Or pull the prebuilt multi-arch image (linux/amd64 & linux/arm64):
+    # image: ghcr.io/egraich/gemini-deepresearch-exporter:latest
+    container_name: gemini-deepresearch-exporter
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-3820}:3820"
+    environment:
+      - PORT=3820
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - CACHE_MAX_BYTES=${CACHE_MAX_BYTES:-314572800}
+      - CACHE_TTL_MS=${CACHE_TTL_MS:-3600000}
+      - BRAND_NAME=${BRAND_NAME:-Gemini DeepResearch Exporter}
+      - PUBLIC_URL=${PUBLIC_URL:-}
+    shm_size: '512m'
+    # Optional resource limits (uncomment if sharing a low-RAM VPS with other services):
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    #       memory: 1536M
+    #     reservations:
+    #       memory: 256M

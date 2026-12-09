@@ -1,0 +1,107 @@
+# DeepResearch Extractor — Full Reference for LLMs & Agents
+
+> DeepResearch Extractor (`{{BASE_URL}}`) converts public Google Gemini Deep Research shared reports into print-ready A4 PDF, token-efficient LLM Markdown, structured JSON metadata, and Multimodal ZIP Bundles with automatically unfolded interactive visual widgets.
+
+---
+
+## 1. Overview & Supported Inputs
+
+DeepResearch Extractor accepts public shared report links from Google Gemini:
+- Short links: `https://share.gemini.google/<id>`
+- Long links: `https://gemini.google.com/share/<id>`
+
+Private or non-shared Gemini conversations are not supported.
+
+### Key Capabilities
+- **Lossless Markdown & LaTeX:** Preserves original headings, tables, inline/block LaTeX math, and complete code blocks without scroll truncation.
+- **Unfolded Interactive Visuals:** Automatically expands interactive Explorable Explanations (tabs, simulator presets, filterable tables) into structured Markdown data and 2x Retina PNG slices.
+- **Clean A4 PDF Rebuild:** Rebuilds the document into a clean printable A4 PDF with selectable vector text, syntax-highlighted code, KaTeX equations, and embedded high-resolution visuals.
+- **Resolved Citations:** Normalizes inline references (e.g. `[1, 2]`) and appends a complete numbered bibliography with titles and URLs.
+- **Caching:** Recently processed reports are cached temporarily (TTL 1 hour) so repeated requests for the same shared report return immediately. Pass `"force": true` (or `?force=1`) to bypass cache.
+
+---
+
+## 2. Output Formats
+
+Every completed job produces four downloadable artifacts:
+
+1. **A4 PDF (`/api/download/{jobId}/pdf`)**
+   - Vector selectable text, KaTeX math, syntax-highlighted code blocks, clean page breaks, and 2x Retina diagram images.
+   - Ideal for NotebookLM, Claude/ChatGPT single-file uploads, or human reading/printing.
+
+2. **LLM-Optimized Markdown (`/api/download/{jobId}/markdown`)**
+   - Includes YAML frontmatter (`title`, `source_url`, `exported_at`, `visual_widgets`, `unfolded_interactive_states`, `citations_count`, `code_blocks`).
+   - Interactive widgets are converted inline into structured Markdown tables, SVG labels, and simulator preset tables.
+   - Ideal for RAG pipelines, IDE agents, Obsidian, and low-token LLM context.
+
+3. **Multimodal ZIP Bundle (`/api/download/{jobId}/bundle`)**
+   - Contains:
+     - `README_FOR_LLM.txt` — ingestion guide for AI agents
+     - `report.md` — Markdown with relative links to visual assets
+     - `report.pdf` — full A4 PDF
+     - `metadata.json` — structured JSON schema (`deepresearch-llm-v2`)
+     - `assets/*.png` — 2x Retina PNGs of every unfolded widget state
+     - `interactive_widgets/widget_*.html` — standalone interactive HTML sources
+
+4. **Metadata JSON (`/api/download/{jobId}/json`)**
+   - Machine-readable summary of report title, stats, citations list, and widget metadata.
+
+---
+
+## 3. REST API Reference
+
+Base URL: `{{BASE_URL}}`
+
+### Start Extraction
+```http
+POST /api/extract
+Content-Type: application/json
+
+{
+  "url": "https://share.gemini.google/EXAMPLE_ID"
+}
+```
+Optional flag: `"force": true` to bypass cache.
+
+Response:
+```json
+{
+  "jobId": "uuid",
+  "status": "queued",
+  "cached": false,
+  "pollUrl": "/api/status/uuid"
+}
+```
+*(If the report is already cached, `status` is immediately `"done"` and `cached` is `true`.)*
+
+### Poll Job Status
+```http
+GET /api/status/{jobId}
+```
+When `status === "done"`, the response includes:
+- `title`, `baseName`, `elapsedMs`, `cached`
+- `stats`: `{ chars, codeBlocks, codeLines, tables, displayMath, citations, widgets, unfoldedStates, widgetImages }`
+- `sizes`: `{ pdf, markdown, bundle, json }`
+- `downloads`: `{ pdf, markdown, bundle, json }`
+- `previewMarkdownUrl`: `/api/preview/{jobId}/markdown`
+
+### Download Artifacts
+- `GET /api/download/{jobId}/pdf`
+- `GET /api/download/{jobId}/markdown`
+- `GET /api/download/{jobId}/bundle`
+- `GET /api/download/{jobId}/json`
+- `GET /api/preview/{jobId}/markdown` (`text/plain; charset=utf-8`)
+
+### Health Check
+```http
+GET /health
+```
+Returns JSON with service availability and version status.
+
+---
+
+## 4. Localization
+
+The web UI supports English and Russian with automatic browser language detection:
+- `{{BASE_URL}}/?lang=en` (English)
+- `{{BASE_URL}}/?lang=ru` (Russian)

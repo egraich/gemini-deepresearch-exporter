@@ -1,0 +1,41 @@
+{
+  "name": "gemini-deepresearch-exporter",
+  "version": "2.0.0",
+  "description": "Fast, lossless self-hosted exporter for Google Gemini Deep Research shared reports into print-ready A4 PDF, LLM-ready Markdown, and Multimodal ZIP Bundles with unfolded interactive HTML diagrams.",
+  "main": "src/server.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egraich/gemini-deepresearch-exporter.git"
+  },
+  "homepage": "https://github.com/egraich/gemini-deepresearch-exporter#readme",
+  "keywords": [
+    "gemini",
+    "deep-research",
+    "pdf",
+    "markdown",
+    "llm",
+    "rag",
+    "notebooklm",
+    "puppeteer",
+    "katex",
+    "self-hosted"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "check": "node -c src/server.js && node -c src/geminiFetcher.js && node -c src/widgetRenderer.js && node -c src/markdownBuilder.js && node -c src/pdfBuilder.js && node -c src/bundleBuilder.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "puppeteer-core": "^24.4.0"
+  }
+}

@@ -1,0 +1,27 @@
+# DeepResearch Extractor
+
+> Lossless exporter for public Google Gemini Deep Research reports (`share.gemini.google` / `gemini.google.com/share`) into print-ready A4 PDF, LLM-optimized Markdown, and Multimodal ZIP Bundles with unfolded interactive diagrams, LaTeX math, full code blocks, and numbered citations.
+
+DeepResearch Extractor turns shared Gemini Deep Research pages into clean, portable artifacts designed for both human reading and downstream LLM / RAG / NotebookLM / IDE Agent ingestion.
+
+## Web Interface
+- [Home (Auto Language)]({{BASE_URL}}/): Interactive web UI with automatic RU/EN language detection.
+- [English UI]({{BASE_URL}}/?lang=en): Web interface in English.
+- [Russian UI]({{BASE_URL}}/?lang=ru): Web interface in Russian.
+
+## Documentation & Machine-Readable Reference
+- [Full Documentation for LLMs]({{BASE_URL}}/llms-full.txt): Complete single-file reference covering supported inputs, output schemas, Multimodal ZIP Bundle layout, and REST API usage examples.
+
+## Public API Endpoints
+- `POST {{BASE_URL}}/api/extract`: Start an extraction job with JSON body `{"url": "https://share.gemini.google/..."}`.
+- `GET {{BASE_URL}}/api/status/{jobId}`: Poll job status, progress, statistics, and download links.
+- `GET {{BASE_URL}}/api/download/{jobId}/pdf`: Download the compiled A4 PDF.
+- `GET {{BASE_URL}}/api/download/{jobId}/markdown`: Download the standalone LLM-optimized Markdown (`.md`).
+- `GET {{BASE_URL}}/api/download/{jobId}/bundle`: Download the Multimodal ZIP Bundle (`.zip`).
+- `GET {{BASE_URL}}/api/download/{jobId}/json`: Download structured report metadata (`.json`).
+- `GET {{BASE_URL}}/api/preview/{jobId}/markdown`: Read raw Markdown as `text/plain; charset=utf-8`.
+- `GET {{BASE_URL}}/health`: Service health and readiness status.
+
+## Optional
+- [Sitemap]({{BASE_URL}}/sitemap.xml): XML sitemap with bilingual `hreflang` entries.
+- [Web App Manifest]({{BASE_URL}}/site.webmanifest): PWA metadata and icons.
